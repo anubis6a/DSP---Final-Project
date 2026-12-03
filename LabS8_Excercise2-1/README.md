@@ -5,9 +5,9 @@ Group 3: Ryan (Down-Sampling), Eric (Chirps and Aliasing), Devon (Triangle Waves
 
 ## Problem Statement
 
-Our project looks at sampling, aliasing, and signal reconstruction across both 2D images and 1D signals. When an image is down-sampled without a lowpass filter, fine textures like the picket fence in the lighthouse image exceed the spatial Nyquist limit and alias into wide, false stripes known as moire fringes. Once those high frequencies fold down during sampling, reconstruction methods like zero-order hold or linear interpolation cannot undo the error because the interpolator simply connects the already corrupted samples.
+Our project looks at sampling, aliasing, and signal reconstruction across both 2D images and 1D signals. When an image is down-sampled without a filter, fine textures like the picket fence in the lighthouse image exceed the spatial Nyquist limit and alias into wide, false stripes known as moire fringes. Once those high frequencies fold down during sampling, reconstruction methods like zero-order hold or linear interpolation cannot undo the error because the interpolator just connects the already corrupted samples.
 
-My portion of the project (Lab S-8, Exercise 2.1) isolates that same aliasing and folding behavior in 1D time-frequency space. By generating a linear-FM chirp that sweeps far past the Nyquist frequency and analyzing it with a short-time Fourier transform (STFT) spectrogram, we can watch frequency folding happen directly and see why reconstruction  builds the wrong signal.
+My portion of the project (Lab S-8, Exercise 2.1) shows that same aliasing and folding behavior in 1D time-frequency space. By creating a linear-FM chirp that sweeps far past the Nyquist frequency and analyzing it with a short-time Fourier transform (STFT) spectrogram, we can watch frequency folding happen directly and see why reconstruction builds the wrong signal.
 
 ## Theory
 
@@ -31,11 +31,11 @@ Just as a D/A converter reconstructing these samples outputs a bouncing triangle
 
 Everything is contained in `LabS8_Exercise2_1.m` using core MATLAB only, with no Signal Processing Toolbox functions. However let me explain my implementation:
 
-To generate the spectrogram, I wrote a `plotspec(xx, fsamp, Lsect)` function at the bottom of the script. It splits the signal into short frames using $L_{\text{SECT}} = 128$ samples ($T_{\text{SECT}} = 32\text{ ms}$) with 75% overlap (`hop = floor(Lsect / 4)`). A short section length is important here because the chirp sweeps at $2500\text{ Hz/s}$, moving $80\text{ Hz}$ per window. A longer window would smear the turnaround corners at $0\text{ Hz}$ and $2000\text{ Hz}$, while $128$ samples keeps the time tracking crisp with a $31.25\text{ Hz}$ window resolution. Each frame is multiplied by a manual Hamming window (`0.54 - 0.46*cos(...)`) to reduce spectral leakage, zero-padded to a 512-point FFT to smooth the plotted frequency grid, normalized by the window sum, and displayed with `imagesc`.
+To generate the spectrogram, I wrote a `plotspec(xx, fsamp, Lsect)` function at the bottom of the script. It splits the signal into short frames using $L_{\text{SECT}} = 128$ samples ($T_{\text{SECT}} = 32\text{ ms}$) with 75% overlap (`hop = floor(Lsect / 4)`). A short section length is important here because the chirp sweeps at $2500\text{ Hz/s}$, moving $80\text{ Hz}$ per window. A longer window would smear the turnaround corners at $0\text{ Hz}$ and $2000\text{ Hz}$, while $128$ samples keeps the time tracking crisp with a $31.25\text{ Hz}$ window resolution. Each frame is multiplied by a manual Hamming window (`0.54 - 0.46*cos(...)`) and zero-padded to a 512-point FFT to smooth the plotted frequency grid, normalized by the window sum, and displayed with `imagesc`.
 
 ## Results
 
-Running the script prints the derived parameters to the Command Window:
+Running the script prints the parameters to the Command Window:
 
 ```text
 mu = 1250.0 Hz/s^2, f0 = 1000.0 Hz
@@ -52,7 +52,7 @@ The spectrogram starts at $1000\text{ Hz}$, hits the $2000\text{ Hz}$ Nyquist bo
 
 ![True vs. Aliased Instantaneous Frequency](LabS8_Exercise2_1_02.png)
 
-This plot compares the true unaliased frequency $f_i(t) = 2500t + 1000$ against the folded frequency $|f_i(t) - k f_s|$ below the $2\text{ kHz}$ Nyquist line. The folded teal curve matches the measured spectrogram ridge across all $4\text{ seconds}$, confirming that the frequency bounces are a direct result of undersampling rather than a bug in the chirp synthesis.
+This plot compares the true unaliased signal $f_i(t) = 2500t + 1000$ against the folded signal $|f_i(t) - k f_s|$ below the $2\text{ kHz}$ Nyquist line. The folded teal curve matches the measured spectrogram ridge across all $4\text{ seconds}$, confirming that the frequency bounces are a direct result of undersampling rather than a bug in the chirp synthesis.
 
 ## How to Run
 
