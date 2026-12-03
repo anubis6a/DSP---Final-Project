@@ -1,5 +1,5 @@
 # Sampling and Aliasing, Digital Images and Spectrograms
-This is the git hub for group's final project and their work for F26-ECE6530
+This is the git hub for group 3's final project and their work for F26-ECE6530
 
 **P_8: 3.1** - Ryan Zarekarizi – [*Down-Sampling*](LabP8_Exercise3.1/README.md)\
 **P_8: 3.2** - Hieu Nguyen – [*Image Reconstruction*](LabP8_Exercise3-2/readme_LabP8_Exercise_3-2.md)\
