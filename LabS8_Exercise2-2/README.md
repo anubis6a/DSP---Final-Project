@@ -7,8 +7,5 @@
 
 ### Execution
 
-1. Download or clone this directory and set it as your current folder in MATLAB.
-2. Run the script directly to compute the signal and open both figures:
-   ```matlab
-   LabS8_Exercise2_2
-   ```
+All code is contained in the MATLAB file. Lab results are detailed in the accompanied HTML file
+
