@@ -1,0 +1,491 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>LabS8_Exercise2_1</title>
+<meta name="generator" content="MATLAB 26.2">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2026-12-03">
+<meta name="DC.source" content="LabS8_Exercise2_1.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">ECE 6530 - Final Project</a>
+</li>
+<li>
+<a href="#2">Part 2.1(a)</a>
+</li>
+<li>
+<a href="#3">Part 2.1(b)</a>
+</li>
+<li>
+<a href="#4">Part 2.1(c)</a>
+</li>
+<li>
+<a href="#5">plotspec.m</a>
+</li>
+</ul>
+</div>
+<h2 id="1">ECE 6530 - Final Project</h2>
+<p>Author: Eric Ayers Team Members: Devon, Hieu, Ryan</p>
+<p>Synthesizes a linear-FM chirp sweeping from 1000 Hz to 11000 Hz over 4 s sampled at fs = 4000 Hz, plots its STFT spectrogram using a home grown plotspec() function/implementation</p>
+<p>How to run: In the Command Window run: opts = struct('format', 'html', 'useNewFigure', false); publish('LabS8_Exercise2-1.m', opts);</p>
+<pre class="codeinput">clear; close <span class="string">all</span>; clc;
+
+<span class="comment">% Color palette</span>
+C = struct( <span class="keyword">...</span>
+    <span class="string">'base'</span>,     [30, 30, 46]   / 255, <span class="keyword">...</span><span class="comment"> % #1e1e2e</span>
+    <span class="string">'mantle'</span>,   [24, 24, 37]   / 255, <span class="keyword">...</span><span class="comment"> % #181825</span>
+    <span class="string">'surface0'</span>, [49, 50, 68]   / 255, <span class="keyword">...</span><span class="comment"> % #313244</span>
+    <span class="string">'surface1'</span>, [69, 71, 90]   / 255, <span class="keyword">...</span><span class="comment"> % #45475a</span>
+    <span class="string">'overlay0'</span>, [108, 112, 134]/ 255, <span class="keyword">...</span><span class="comment"> % #6c7086</span>
+    <span class="string">'subtext0'</span>, [166, 173, 200]/ 255, <span class="keyword">...</span><span class="comment"> % #a6adc8</span>
+    <span class="string">'text'</span>,     [205, 214, 244]/ 255, <span class="keyword">...</span><span class="comment"> % #cdd6f4</span>
+    <span class="string">'blue'</span>,     [137, 180, 250]/ 255, <span class="keyword">...</span><span class="comment"> % #89b4fa</span>
+    <span class="string">'teal'</span>,     [148, 226, 213]/ 255, <span class="keyword">...</span><span class="comment"> % #94e2d5</span>
+    <span class="string">'green'</span>,    [166, 227, 161]/ 255, <span class="keyword">...</span><span class="comment"> % #a6e3a1</span>
+    <span class="string">'yellow'</span>,   [249, 226, 175]/ 255, <span class="keyword">...</span><span class="comment"> % #f9e2af</span>
+    <span class="string">'peach'</span>,    [250, 179, 135]/ 255, <span class="keyword">...</span><span class="comment"> % #fab387</span>
+    <span class="string">'red'</span>,      [243, 139, 168]/ 255, <span class="keyword">...</span><span class="comment"> % #f38ba8</span>
+    <span class="string">'mauve'</span>,    [203, 166, 247]/ 255  <span class="keyword">...</span><span class="comment"> % #cba6f7</span>
+);
+
+style_axes = @(ax) set(ax, <span class="keyword">...</span>
+    <span class="string">'Color'</span>, C.mantle, <span class="keyword">...</span>
+    <span class="string">'XColor'</span>, C.subtext0, <span class="keyword">...</span>
+    <span class="string">'YColor'</span>, C.subtext0, <span class="keyword">...</span>
+    <span class="string">'GridColor'</span>, C.surface1, <span class="keyword">...</span>
+    <span class="string">'GridAlpha'</span>, 0.5, <span class="keyword">...</span>
+    <span class="string">'FontSize'</span>, 10, <span class="keyword">...</span>
+    <span class="string">'Box'</span>, <span class="string">'on'</span>);
+
+<span class="comment">% Non-uniform colormap for figure 1</span>
+pos   = [0.00, 0.05, 0.16, 0.30, 0.44, 0.56, 0.78, 1.00];
+stops = [ <span class="keyword">...</span>
+    C.mantle;   <span class="keyword">...</span>
+    C.surface0; <span class="keyword">...</span>
+    C.mauve;    <span class="keyword">...</span>
+    C.blue;     <span class="keyword">...</span>
+    C.teal;     <span class="keyword">...</span>
+    C.yellow;   <span class="keyword">...</span>
+    C.peach;    <span class="keyword">...</span>
+    C.red       <span class="keyword">...</span>
+    ];
+cmap_mocha = interp1(pos, stops, linspace(0, 1, 256));
+</pre>
+<h2 id="2">Part 2.1(a)</h2>
+<p>Instantaneous frequency is fi(t) = 2*mu*t + f0. Starting at f1 = 1000 Hz (t = 0) and ending at f2 = 11000 Hz (t = 4): f0 = 1000 Hz 2*mu = (11000 - 1000) / (4 - 0) = 2500 Hz/s -&gt; mu = 1250 Hz/s^2 psi(t) = 2*pi*(1250)*t^2 + 2*pi*(1000)*t + phi</p>
+<p>Sampling at fs = 4000 Hz gives a Nyquist limit of fs/2 = 2000 Hz. Once fi(t) hits 2000 Hz at t = 0.4 s, the signal aliases.</p>
+<pre class="codeinput">fSamp  = 4000;
+dt     = 1 / fSamp;
+tStart = 0;
+tStop  = 4;
+tt     = tStart:dt:tStop;
+
+f1    = 1000;
+f2    = 11000;
+fzero = f1;
+mu    = (f2 - f1) / (2 * (tStop - tStart)); <span class="comment">% 1250 Hz/s^2</span>
+phi   = 2 * pi * rand;
+
+psi = 2 * pi * mu * (tt.^2) + 2 * pi * fzero * tt + phi;
+cc  = real(7.7 * exp(1j * psi));
+</pre>
+<h2 id="3">Part 2.1(b)</h2>
+<p>L_SECT = 128 samples -&gt; T_SECT = 128 / 4000 = 0.032 s (32 ms). A shorter section gives finer time resolution so the 2500 Hz/s sweep and its sharp points at 0 Hz and 2000 Hz are well defined.</p>
+<pre class="codeinput">L_SECT = 128;
+T_SECT = L_SECT / fSamp;
+fprintf(<span class="string">'mu = %.1f Hz/s^2, f0 = %.1f Hz\n'</span>, mu, fzero);
+fprintf(<span class="string">'L_SECT = %d samples, T_SECT = %.4f s\n'</span>, L_SECT, T_SECT);
+
+f1_fig = figure(1);
+set(f1_fig, <span class="string">'Color'</span>, C.base, <span class="string">'Position'</span>, [100, 100, 860, 520]);
+plotspec(cc, fSamp, L_SECT);
+ax1 = gca;
+colormap(ax1, cmap_mocha);
+cb = colorbar;
+set(cb, <span class="string">'Color'</span>, C.subtext0);
+cb.Label.String = <span class="string">'Magnitude'</span>;
+cb.Label.Color = C.text;
+grid <span class="string">on</span>;
+style_axes(ax1);
+set(ax1, <span class="string">'Layer'</span>, <span class="string">'top'</span>);
+title(<span class="string">'Aliased Chirp'</span>, <span class="string">'Color'</span>, C.text);
+xlabel(<span class="string">'Time (s)'</span>, <span class="string">'Color'</span>, C.text);
+ylabel(<span class="string">'Frequency (Hz)'</span>, <span class="string">'Color'</span>, C.text);
+</pre>
+<pre class="codeoutput">mu = 1250.0 Hz/s^2, f0 = 1000.0 Hz
+L_SECT = 128 samples, T_SECT = 0.0320 s
+</pre>
+<img vspace="5" hspace="5" src="LabS8_Exercise2_1_01.png" alt=""> <h2 id="4">Part 2.1(c)</h2>
+<p>The spectrogram bounces between 0 Hz and fs/2 = 2000 Hz due to two reasons: 1. Aliasing from discrete-time sampling repeats the spectrum every fs = 4000 Hz, mapping higher frequencies back into the chirp via fi(t) - k*fs. 2. Folding from symmetry occurs because cos(psi(t)) has both +fi and -fi components. When +fi crosses 2000 Hz going up, the shifted negative copy k*fs - fi enters [0, 2000 Hz] going down, producing the zig-zag bounce in the spectrogra every 1.6 s (ending at <tt>11000 - 3*4000</tt> = 1000 Hz at t = 4 s).</p>
+<pre class="codeinput">fi      = 2 * mu * tt + fzero;
+f_fold  = fSamp / 2;
+f_alias = abs(mod(fi + f_fold, fSamp) - f_fold);
+
+f2_fig = figure(2);
+set(f2_fig, <span class="string">'Color'</span>, C.base, <span class="string">'Position'</span>, [150, 150, 860, 520]);
+ax2 = axes(<span class="string">'Parent'</span>, f2_fig);
+plot(tt, fi / 1000, <span class="string">'--'</span>, <span class="string">'Color'</span>, C.peach, <span class="string">'LineWidth'</span>, 1.4); hold <span class="string">on</span>;
+plot(tt, f_alias / 1000, <span class="string">'-'</span>, <span class="string">'Color'</span>, C.teal, <span class="string">'LineWidth'</span>, 1.6);
+yline(f_fold / 1000, <span class="string">':'</span>, <span class="string">'Color'</span>, C.red, <span class="string">'LineWidth'</span>, 1.2); hold <span class="string">off</span>;
+grid <span class="string">on</span>; style_axes(ax2);
+xlabel(<span class="string">'Time (s)'</span>, <span class="string">'Color'</span>, C.text);
+ylabel(<span class="string">'Frequency (kHz)'</span>, <span class="string">'Color'</span>, C.text);
+title(<span class="string">'True vs. Aliased'</span>, <span class="string">'Color'</span>, C.text);
+leg = legend({<span class="string">'True f_i(t)'</span>, <span class="string">'Aliased f_{alias}(t)'</span>, <span class="string">'f_s/2 = 2 kHz'</span>}, <span class="string">'Location'</span>, <span class="string">'northwest'</span>);
+set(leg, <span class="string">'TextColor'</span>, C.text, <span class="string">'Color'</span>, C.mantle, <span class="string">'EdgeColor'</span>, C.surface0);
+</pre>
+<img vspace="5" hspace="5" src="LabS8_Exercise2_1_02.png" alt=""> <h2 id="5">plotspec.m</h2>
+<pre class="codeinput">
+<span class="keyword">function</span> him = plotspec(xx, fsamp, Lsect)
+<span class="comment">% PLOTSPEC  Compute and plot a short-time Fourier transform spectrogram.</span>
+<span class="comment">% Author: Eric Ayers (Group 3: Eric, Devon, Hieu, Ryan)</span>
+<span class="comment">%</span>
+<span class="comment">% Usage:</span>
+<span class="comment">%   him = plotspec(xx, fsamp, Lsect)</span>
+<span class="comment">%</span>
+<span class="comment">% Inputs:</span>
+<span class="comment">%   xx    - input signal vector (real -&gt; 0 to fs/2, complex -&gt; -fs/2 to fs/2)</span>
+<span class="comment">%   fsamp - sampling rate in Hz</span>
+<span class="comment">%   Lsect - window length in samples (default: 256)</span>
+<span class="comment">%</span>
+<span class="comment">% Output:</span>
+<span class="comment">%   him   - handle to the rendered image object</span>
+
+<span class="keyword">if</span> nargin &lt; 3 || isempty(Lsect)
+    Lsect = 256;
+<span class="keyword">end</span>
+
+xx = xx(:);
+N = length(xx);
+assert(Lsect &gt;= 2 &amp;&amp; Lsect &lt;= N, <span class="string">'Lsect must be between 2 and length(xx).'</span>); <span class="comment">% Catch easy error</span>
+
+<span class="comment">% Time axis overlap</span>
+hop = max(1, floor(Lsect / 4));
+n_frames = floor((N - Lsect) / hop) + 1;
+
+<span class="comment">% Zero-pad to smooth spectrogram (4x points plotted, no actual new data)</span>
+nfft = max(512, 2^nextpow2(Lsect));
+
+<span class="comment">% Hamming Window</span>
+n = (0:Lsect - 1)';
+win = 0.54 - 0.46 * cos(2 * pi * n / (Lsect - 1));
+win_sum = sum(win);
+
+tt = zeros(1, n_frames);
+
+<span class="keyword">if</span> isreal(xx)
+    n_bins = nfft / 2 + 1;
+    ff = (0:n_bins - 1) * (fsamp / nfft);
+    S = zeros(n_bins, n_frames);
+
+    <span class="keyword">for</span> m = 1:n_frames
+        idx = (m - 1) * hop + 1;
+        frame = xx(idx : idx + Lsect - 1) .* win;
+        X = fft(frame, nfft);
+        S(:, m) = abs(X(1:n_bins)) / win_sum;
+        tt(m) = (idx - 1 + Lsect / 2) / fsamp;
+    <span class="keyword">end</span>
+<span class="keyword">else</span>
+    ff = (-nfft / 2 : nfft / 2 - 1) * (fsamp / nfft);
+    S = zeros(nfft, n_frames);
+
+    <span class="keyword">for</span> m = 1:n_frames
+        idx = (m - 1) * hop + 1;
+        frame = xx(idx : idx + Lsect - 1) .* win;
+        X = fftshift(fft(frame, nfft));
+        S(:, m) = abs(X) / win_sum;
+        tt(m) = (idx - 1 + Lsect / 2) / fsamp;
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+him = imagesc(tt, ff, S);
+axis <span class="string">xy</span>;
+xlabel(<span class="string">'Time (s)'</span>);
+ylabel(<span class="string">'Frequency (Hz)'</span>);
+<span class="keyword">end</span>
+</pre>
+<p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2026b</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% ECE 6530 - Final Project
+% Author: Eric Ayers
+% Team Members: Devon, Hieu, Ryan 
+%
+% Synthesizes a linear-FM chirp sweeping from 1000 Hz to 11000 Hz over 4 s
+% sampled at fs = 4000 Hz, plots its STFT spectrogram using a home grown
+% plotspec() function/implementation
+%
+% How to run:
+% In the Command Window run:
+%   opts = struct('format', 'html', 'useNewFigure', false);
+%   publish('LabS8_Exercise2-1.m', opts);
+
+clear; close all; clc;
+
+% Color palette
+C = struct( ...
+    'base',     [30, 30, 46]   / 255, ... % #1e1e2e
+    'mantle',   [24, 24, 37]   / 255, ... % #181825
+    'surface0', [49, 50, 68]   / 255, ... % #313244
+    'surface1', [69, 71, 90]   / 255, ... % #45475a
+    'overlay0', [108, 112, 134]/ 255, ... % #6c7086
+    'subtext0', [166, 173, 200]/ 255, ... % #a6adc8
+    'text',     [205, 214, 244]/ 255, ... % #cdd6f4
+    'blue',     [137, 180, 250]/ 255, ... % #89b4fa
+    'teal',     [148, 226, 213]/ 255, ... % #94e2d5
+    'green',    [166, 227, 161]/ 255, ... % #a6e3a1
+    'yellow',   [249, 226, 175]/ 255, ... % #f9e2af
+    'peach',    [250, 179, 135]/ 255, ... % #fab387
+    'red',      [243, 139, 168]/ 255, ... % #f38ba8
+    'mauve',    [203, 166, 247]/ 255  ... % #cba6f7
+);
+
+style_axes = @(ax) set(ax, ...
+    'Color', C.mantle, ...
+    'XColor', C.subtext0, ...
+    'YColor', C.subtext0, ...
+    'GridColor', C.surface1, ...
+    'GridAlpha', 0.5, ...
+    'FontSize', 10, ...
+    'Box', 'on');
+
+% Non-uniform colormap for figure 1
+pos   = [0.00, 0.05, 0.16, 0.30, 0.44, 0.56, 0.78, 1.00];
+stops = [ ...
+    C.mantle;   ... 
+    C.surface0; ... 
+    C.mauve;    ... 
+    C.blue;     ... 
+    C.teal;     ... 
+    C.yellow;   ... 
+    C.peach;    ... 
+    C.red       ... 
+    ];
+cmap_mocha = interp1(pos, stops, linspace(0, 1, 256));
+
+%% Part 2.1(a)
+% Instantaneous frequency is fi(t) = 2*mu*t + f0.
+% Starting at f1 = 1000 Hz (t = 0) and ending at f2 = 11000 Hz (t = 4):
+%   f0 = 1000 Hz
+%   2*mu = (11000 - 1000) / (4 - 0) = 2500 Hz/s  ->  mu = 1250 Hz/s^2
+%   psi(t) = 2*pi*(1250)*t^2 + 2*pi*(1000)*t + phi
+%
+% Sampling at fs = 4000 Hz gives a Nyquist limit of fs/2 = 2000 Hz.
+% Once fi(t) hits 2000 Hz at t = 0.4 s, the signal aliases.
+
+fSamp  = 4000;
+dt     = 1 / fSamp;
+tStart = 0;
+tStop  = 4;
+tt     = tStart:dt:tStop;
+
+f1    = 1000;
+f2    = 11000;
+fzero = f1;
+mu    = (f2 - f1) / (2 * (tStop - tStart)); % 1250 Hz/s^2
+phi   = 2 * pi * rand;
+
+psi = 2 * pi * mu * (tt.^2) + 2 * pi * fzero * tt + phi;
+cc  = real(7.7 * exp(1j * psi));
+
+%% Part 2.1(b)
+% L_SECT = 128 samples -> T_SECT = 128 / 4000 = 0.032 s (32 ms).
+% A shorter section gives finer time resolution so the 2500 Hz/s sweep and its
+% sharp points at 0 Hz and 2000 Hz are well defined.
+
+L_SECT = 128;
+T_SECT = L_SECT / fSamp;
+fprintf('mu = %.1f Hz/s^2, f0 = %.1f Hz\n', mu, fzero);
+fprintf('L_SECT = %d samples, T_SECT = %.4f s\n', L_SECT, T_SECT);
+
+f1_fig = figure(1);
+set(f1_fig, 'Color', C.base, 'Position', [100, 100, 860, 520]);
+plotspec(cc, fSamp, L_SECT);
+ax1 = gca;
+colormap(ax1, cmap_mocha);
+cb = colorbar;
+set(cb, 'Color', C.subtext0);
+cb.Label.String = 'Magnitude';
+cb.Label.Color = C.text;
+grid on;
+style_axes(ax1);
+set(ax1, 'Layer', 'top');
+title('Aliased Chirp', 'Color', C.text);
+xlabel('Time (s)', 'Color', C.text);
+ylabel('Frequency (Hz)', 'Color', C.text);
+
+%% Part 2.1(c)
+% The spectrogram bounces between 0 Hz and fs/2 = 2000 Hz due to two reasons:
+% 1. Aliasing from discrete-time sampling repeats the spectrum every fs = 4000 Hz,
+%    mapping higher frequencies back into the chirp via fi(t) - k*fs.
+% 2. Folding from symmetry occurs because cos(psi(t)) has both +fi
+%    and -fi components. When +fi crosses 2000 Hz going up, the shifted negative
+%    copy k*fs - fi enters [0, 2000 Hz] going down, producing the zig-zag
+%    bounce in the spectrogra every 1.6 s (ending at |11000 - 3*4000| = 1000 Hz at t = 4 s).
+
+fi      = 2 * mu * tt + fzero;
+f_fold  = fSamp / 2;
+f_alias = abs(mod(fi + f_fold, fSamp) - f_fold);
+
+f2_fig = figure(2);
+set(f2_fig, 'Color', C.base, 'Position', [150, 150, 860, 520]);
+ax2 = axes('Parent', f2_fig);
+plot(tt, fi / 1000, 'REPLACE_WITH_DASH_DASH', 'Color', C.peach, 'LineWidth', 1.4); hold on;
+plot(tt, f_alias / 1000, '-', 'Color', C.teal, 'LineWidth', 1.6);
+yline(f_fold / 1000, ':', 'Color', C.red, 'LineWidth', 1.2); hold off;
+grid on; style_axes(ax2);
+xlabel('Time (s)', 'Color', C.text);
+ylabel('Frequency (kHz)', 'Color', C.text);
+title('True vs. Aliased', 'Color', C.text);
+leg = legend({'True f_i(t)', 'Aliased f_{alias}(t)', 'f_s/2 = 2 kHz'}, 'Location', 'northwest');
+set(leg, 'TextColor', C.text, 'Color', C.mantle, 'EdgeColor', C.surface0);
+
+%% plotspec.m
+function him = plotspec(xx, fsamp, Lsect)
+% PLOTSPEC  Compute and plot a short-time Fourier transform spectrogram.
+% Author: Eric Ayers (Group 3: Eric, Devon, Hieu, Ryan)
+%
+% Usage:
+%   him = plotspec(xx, fsamp, Lsect)
+%
+% Inputs:
+%   xx    - input signal vector (real -> 0 to fs/2, complex -> -fs/2 to fs/2)
+%   fsamp - sampling rate in Hz
+%   Lsect - window length in samples (default: 256)
+%
+% Output:
+%   him   - handle to the rendered image object
+
+if nargin < 3 || isempty(Lsect)
+    Lsect = 256;
+end
+
+xx = xx(:);
+N = length(xx);
+assert(Lsect >= 2 && Lsect <= N, 'Lsect must be between 2 and length(xx).'); % Catch easy error
+
+% Time axis overlap
+hop = max(1, floor(Lsect / 4));
+n_frames = floor((N - Lsect) / hop) + 1;
+
+% Zero-pad to smooth spectrogram (4x points plotted, no actual new data)
+nfft = max(512, 2^nextpow2(Lsect));
+
+% Hamming Window
+n = (0:Lsect - 1)';
+win = 0.54 - 0.46 * cos(2 * pi * n / (Lsect - 1));
+win_sum = sum(win);
+
+tt = zeros(1, n_frames);
+
+if isreal(xx)
+    n_bins = nfft / 2 + 1;
+    ff = (0:n_bins - 1) * (fsamp / nfft);
+    S = zeros(n_bins, n_frames);
+
+    for m = 1:n_frames
+        idx = (m - 1) * hop + 1;
+        frame = xx(idx : idx + Lsect - 1) .* win;
+        X = fft(frame, nfft);
+        S(:, m) = abs(X(1:n_bins)) / win_sum;
+        tt(m) = (idx - 1 + Lsect / 2) / fsamp;
+    end
+else
+    ff = (-nfft / 2 : nfft / 2 - 1) * (fsamp / nfft);
+    S = zeros(nfft, n_frames);
+
+    for m = 1:n_frames
+        idx = (m - 1) * hop + 1;
+        frame = xx(idx : idx + Lsect - 1) .* win;
+        X = fftshift(fft(frame, nfft));
+        S(:, m) = abs(X) / win_sum;
+        tt(m) = (idx - 1 + Lsect / 2) / fsamp;
+    end
+end
+
+him = imagesc(tt, ff, S);
+axis xy;
+xlabel('Time (s)');
+ylabel('Frequency (Hz)');
+end
+##### SOURCE END #####
+-->
+</body>
+</html>
