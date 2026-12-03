@@ -12,6 +12,8 @@ title('Original Lighthouse');
 subplot(1,2,2);
 imagesc(xx3); colormap(gray(256)); axis image;
 title('Down Sampling by 3');
+
+
 %% 3.2(a): 1-D Zero-Order Hold
 xr1 = (-2).^(0:6);
 L = length(xr1);
@@ -21,11 +23,9 @@ xr1hold = xr1(nn);
 figure;
 subplot(2,1,1);
 stem(xr1);
-
 subplot(2,1,2);
 stem(xr1hold);
 title('3.2(a): 1-D Zero-Order Hold (Factor = 4)');
-
 
 
 %% 3.2(b): Zero-Order Hold along rows (stretch width by 3)
@@ -37,6 +37,7 @@ figure;
 imagesc(xholdrows); colormap(gray(256)); axis image;
 title('3.2(b): ZOH Along Rows');
 
+
 %% 3.2(c): Zero-Order Hold along columns (stretch height by 3)
 nn_rows = ceil((0.999:1:3*M3)/3);
 xhold = xholdrows(nn_rows, :);
@@ -44,6 +45,7 @@ xhold = xholdrows(nn_rows, :);
 figure;
 imagesc(xhold); colormap(gray(256)); axis image;
 title('3.2(c): Full 2-D ZOH (xhold)');
+
 
 %% 3.2(d): 1-D Linear Interpolation (step 0.1 -> factor = 10)
 n1 = 0:6;
@@ -54,6 +56,7 @@ xr1linear = interp1(n1, xr1, tti);
 figure;
 stem(tti, xr1linear);
 title('3.2(d): 1-D Linear Interpolation (Factor = 10)');
+
 
 %% 3.2(e): 2-D Linear Interpolation on xx3
 y_in = 1:M3;
@@ -68,9 +71,10 @@ figure;
 imagesc(xxlinear); colormap(gray(256)); axis image;
 title('3.2(e): 2-D Linear Interpolation (xxlinear)');
 
+
 %% 3.2(f) : Compare Original (xx), ZOH (xhold), and Linear (xxlinear)
 
-% 1. Full-image comparison (part f)
+
 figure;
 subplot(1, 3, 1);
 imagesc(xx); colormap(gray(256)); axis image off;
