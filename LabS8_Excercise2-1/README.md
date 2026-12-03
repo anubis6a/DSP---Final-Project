@@ -1,4 +1,4 @@
-# ECE 6530 Final Project: Chirp Aliasing and Image Reconstruction
+# LaS8-2.1: Chirp Aliasing and Image Reconstruction
 
 Author: Eric Ayers  
 Group 3: Ryan Zarekarizi (Down-Sampling), Eric Ayers (Chirps and Aliasing), Devon Higgs (Triangle Waves), Hieu Nguyen (Image Reconstruction)
@@ -48,7 +48,7 @@ L_SECT = 128 samples, T_SECT = 0.0320 s
 
 The spectrogram starts at $1000\text{ Hz}$, hits the $2000\text{ Hz}$ Nyquist boundary at $t = 0.4\text{ s}$, and folds downward to $0\text{ Hz}$ at $t = 1.2\text{ s}$. It repeats this cycle every $1.6\text{ s}$ with peaks at $0.4$, $2.0$, and $3.6\text{ s}$, valleys at $1.2$ and $2.8\text{ s}$, and ends at $1000\text{ Hz}$ at $t = 4\text{ s}$. The tips at $0\text{ Hz}$ and $2000\text{ Hz}$ appear brighter because the positive and folded negative components overlap inside the same $32\text{ ms}$ window and add together.
 
-### Theoretical Trajectory vs. Aliased Path
+### Theoretical vs. Aliased Signal
 
 ![True vs. Aliased Instantaneous Frequency](LabS8_Exercise2_1_02.png)
 
