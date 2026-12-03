@@ -1,6 +1,6 @@
 # LaS8-2.1: Chirp Aliasing and Image Reconstruction
 
-Author: Eric Ayers  
+Author: Eric   
 Group 3: Ryan (Down-Sampling), Eric (Chirps and Aliasing), Devon (Triangle Waves), Hieu (Image Reconstruction)
 
 ## Problem Statement
